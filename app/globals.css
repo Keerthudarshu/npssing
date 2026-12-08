@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --themeOrange: #eea835;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --color-themBlue: #0D1D85;
+  --color-themeBlue: #0D1D85;
+  --color-themeBlueHover: #071257;
+  --color-themeYellow: #FFC233;
+  --color-themeBg: #f4f5ff;
+  /* Media Screens   */
+  --breakpoint-ipadMini-land: 1024px;
+  --breakpoint-ipadMini-Max-land: 1179px;
+  --breakpoint-ipad-landscape: 1023px;
+  --breakpoint-ipadPro-landscape: 1365px;
+  --breakpoint-aboveIpadAir: 1366px;
+  --breakpoint-aboveIpad: 1367px;
+}
+
+@theme {
+  --color-themeOrangeColor: #FFC233;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 17px;
+}
+
+.slick-slide {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+.navBar .ant-collapse-header {
+  padding: 0 !important;
+}
+html {
+  scroll-padding-top: 100px;
+}
+
+/* Lenis Smooth Scroll Styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Modern Custom Scrollbar */
+/* Hide scrollbar on mobile while preserving scrollability */
+@media (max-width: 639px) {
+  .custom-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+    width: 0;
+    height: 0;
+  }
+}
+
+/* Custom styled scrollbar on tablet and desktop screens */
+@media (min-width: 640px) {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(13, 29, 133, 0.08);
+    border-radius: 9999px;
+    margin: 6px 0;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(13, 29, 133, 0.4);
+    border-radius: 9999px;
+    transition: background-color 0.2s ease;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(13, 29, 133, 0.7);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(13, 29, 133, 0.4) transparent;
+  }
+}
